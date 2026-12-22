@@ -1,0 +1,1 @@
+{"id": "local.canales.abiertos.mx", "version": "1.0.2", "name": "Canales abiertos MX", "description": "Televisión abierta de México con señales públicas listadas por iptv-org.", "resources": ["catalog", "meta", "stream"], "types": ["tv"], "idPrefixes": ["mxa-"], "catalogs": [{"type": "tv", "id": "abiertos", "name": "Canales abiertos MX"}]}
