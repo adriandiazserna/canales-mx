@@ -18,6 +18,7 @@ import urllib.request
 from PIL import Image, ImageDraw, ImageFont
 
 LISTA = "https://iptv-org.github.io/iptv/countries/mx.m3u"
+LISTA_COCINA = "https://iptv-org.github.io/iptv/categories/cooking.m3u"
 SALIDA = pathlib.Path(__file__).parent / "docs"
 AGENTE = "Mozilla/5.0"
 # dirección desde la que se sirve publico/ (para probar en la PC: python generar.py http://127.0.0.1:7777)
@@ -42,6 +43,9 @@ CANALES = [
     ("Justicia TV", ["JusticiaTV.mx@SD"]),
     ("Canal del Congreso", ["CanaldelCongreso451.mx@SD"]),
     ("Azteca Uno (1 hora después)", ["AztecaUno.mx@Plus1"]),
+    ("TV5MONDE Chefs", ["TV5MONDEChefs.fr@SD"]),
+    ("Chef Champion", ["ChefChampion.us@SD"]),
+    ("Chef Roc Show", ["ChefRocShow.us@SD"]),
 ]
 
 
@@ -116,6 +120,8 @@ def escribir(ruta, datos):
 def main():
     fuentes = leer_lista(bajar(LISTA, {}, 5_000_000)[1].decode("utf-8"))
 
+    fuentes.update({i: f for i, f in leer_lista(bajar(LISTA_COCINA, {}, 5_000_000)[1].decode("utf-8")).items() if i not in fuentes})
+
     def probar(canal):
         nombre, idents = canal
         buenas, motivo, logo = [], "no está en la lista", ""
@@ -149,9 +155,9 @@ def main():
     escribir("catalog/tv/abiertos.json", {"metas": metas})
     escribir("manifest.json", {
         "id": "local.canales.abiertos.mx",
-        "version": "1.0.2",
+        "version": "1.0.3",
         "name": "Canales abiertos MX",
-        "description": "Televisión abierta de México con señales públicas listadas por iptv-org.",
+        "description": "Televisión abierta de México y cocina, con señales públicas listadas por iptv-org.",
         "resources": ["catalog", "meta", "stream"],
         "types": ["tv"],
         "idPrefixes": ["mxa-"],
